@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Flamengo — Daily Brief{% endblock %}
+{% block content %}
+<div class="space-y-6">
+  <div class="flex items-baseline justify-between">
+    <h1 class="text-xl font-semibold text-red-400">Flamengo Hub</h1>
+    <span class="text-xs text-slate-400">Updated: {{ updated }}</span>
+  </div>
+
+  <section class="space-y-3">
+    <h2 class="text-sm font-semibold text-amber-400 uppercase tracking-wide">Upcoming Matches</h2>
+    {% if fla.upcoming_games %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {% for g in fla.upcoming_games %}
+      <div class="rounded-lg border border-slate-800 bg-slate-900/60 p-4 space-y-1">
+        <div class="text-xs font-mono text-slate-400">{{ g.competition }}</div>
+        <div class="text-sm font-semibold">{{ g.name }}</div>
+        <div class="text-xs text-slate-300">{{ g.date_sp }} · {{ g.venue }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-sm text-slate-400">No upcoming matches loaded yet.</p>
+    {% endif %}
+  </section>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <section class="rounded-lg border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wide">Arrivals &amp; Rumors</h2>
+      {% if fla.arrivals_watch %}
+      <ul class="space-y-2 text-sm">
+        {% for item in fla.arrivals_watch %}
+        <li class="border-b border-slate-800/80 pb-2 last:border-b-0 last:pb-0">
+          <a href="{{ item.link }}" target="_blank" rel="noopener" class="hover:text-amber-300 transition block">
+            {{ item.title }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-xs text-slate-500">No arrival rumors found right now.</p>
+      {% endif %}
+    </section>
+
+    <section class="rounded-lg border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h2 class="text-sm font-semibold text-rose-400 uppercase tracking-wide">Exits &amp; Loans Watch</h2>
+      {% if fla.exits_watch %}
+      <ul class="space-y-2 text-sm">
+        {% for item in fla.exits_watch %}
+        <li class="border-b border-slate-800/80 pb-2 last:border-b-0 last:pb-0">
+          <a href="{{ item.link }}" target="_blank" rel="noopener" class="hover:text-amber-300 transition block">
+            {{ item.title }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-xs text-slate-500">No exit rumors found right now.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}
